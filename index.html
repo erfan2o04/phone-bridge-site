@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040613">
+  <meta name="description" content="Lutalica Phone Bridge — گوشیت رو تبدیل کن به کیبورد بی‌سیم کامپیوترت. تایپ فارسی و انگلیسی، کلیپ‌بورد دوطرفه و کاراکتر بامزه، بدون نیاز به اینترنت.">
+  <title>Lutalica Phone Bridge — کیبورد بی‌سیم گوشی برای ویندوز</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/img/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" href="./assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+  <div class="bg" aria-hidden="true">
+    <div id="stars" class="bg-stars"></div>
+    <div class="bg-tile"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+    <div class="bg-scanlines"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Lutalica Phone Bridge">
+        <img class="brand-mark" src="./assets/img/logo-mark.svg" alt="" width="34" height="34">
+        <img class="brand-word" src="./assets/img/logo-wordmark.svg" alt="Lutalica Phone Bridge" width="144" height="36">
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="ناوبری اصلی">
+        <a href="#features">امکانات</a>
+        <a href="#how">نحوه‌ ی استفاده</a>
+        <a href="#faq">سوال‌های رایج</a>
+        <a href="#download">دانلود</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-small btn-primary" href="./downloads/PhoneBridge.exe" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          <span>دانلود</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <span class="eyebrow reveal"><i></i> کیبورد بیسیم گوشی برای ویندوز</span>
+        <h1 id="heroTitle" class="reveal">
+          گوشیت رو تبدیل کن به
+          <span class="grad">کیبوردِ کامپیوترت</span>
+        </h1>
+        <p class="lead reveal">
+          <strong>Phone Bridge</strong> یک برنامه‌ی سبک ویندوزیه که صفحه‌ی گوشیت رو به کیبورد فارسیِ هوشمند،
+          کلیپ‌بورد دوطرفه و یه کاراکتر بامزه‌ی پیکسلی وصل می‌کنه — بدون نصب اپ روی گوشی و بدون نیاز به اینترنت.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary btn-large" href="./downloads/PhoneBridge.exe" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+            <span>دانلود Phone Bridge برای ویندوز</span>
+          </a>
+          <a class="btn btn-ghost btn-large" href="#how">
+            <span>ببین چطور کار می‌کنه</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg>
+          </a>
+        </div>
+
+        <ul class="hero-meta reveal" aria-label="مشخصات نسخه">
+          <li><span dir="ltr">v1.3.0</span></li>
+          <li>ویندوز ۱۰ و ۱۱</li>
+          <li>حدود ۱۰.۷ مگابایت</li>
+          <li>رایگان</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage reveal" aria-label="نمایشی از اپ Phone Bridge">
+        <div class="stage-glow" aria-hidden="true"></div>
+
+        <div class="window-mock" aria-hidden="true">
+          <div class="win-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="win-title">LUTALICA — Phone Bridge</span>
+            <span class="win-ver">v1.3.0</span>
+          </div>
+          <div class="win-body">
+            <div class="mini-qr">
+              <div class="fake-qr" id="fakeQr"></div>
+              <img class="qr-frame" src="./assets/img/frame.png" alt="">
+            </div>
+            <div class="win-info" dir="rtl">
+              <span class="online-pill"><i></i> گوشی متصل است</span>
+              <strong>اسکن کن و شروع کن</strong>
+              <p>دوربین گوشیت رو روی QR بگیر؛ صفحه‌ی تایپ همون‌جا باز می‌شه.</p>
+              <div class="win-rows">
+                <span><i></i> کلیپ‌بورد دوطرفه</span>
+                <span><i></i> بدون نیاز به اینترنت</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-mock" aria-hidden="true">
+          <span class="phone-notch"></span>
+          <div class="phone-screen">
+            <div class="phone-top">
+              <img src="./assets/img/logo-mark.svg" alt="" width="22" height="22">
+              <span class="phone-brand">PHONE INPUT</span>
+              <span class="phone-dot"></span>
+            </div>
+            <div class="composer-mock">
+              <div class="composer-head">
+                <span class="pixel-dots"><i></i><i></i><i></i></span>
+                <span>COMPOSER</span>
+              </div>
+              <div class="typed-line" id="heroTyped">سلام! این پیام از گوشیمه</div>
+              <div class="composer-chips">
+                <span>فارسی / English</span>
+                <span>RTL هوشمند</span>
+              </div>
+            </div>
+            <div class="phone-clip">
+              <span class="phone-clip-title"><img src="./assets/img/clipboard.png" alt="" width="14" height="14"> کلیپ‌بورد کامپیوتر</span>
+              <p>متن کپی‌شده از ویندوز، همین‌جا آماده‌ست…</p>
+            </div>
+            <div class="phone-foot">
+              <span class="mini-key">Enter</span>
+              <span>خط جدید</span>
+              <span class="mini-key">Shift + Enter</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="mascot" id="heroMascot" type="button" aria-label="کاراکتر Lutalica">
+          <span class="mascot-bubble" id="mascotBubble">چه تایپ خوشگلی! ✨</span>
+          <img id="mascotImg" src="./assets/img/fly.png" alt="" width="64" height="64">
+        </button>
+
+        <span class="float-chip chip-offline" aria-hidden="true">بدون اینترنت</span>
+        <span class="float-chip chip-sync" aria-hidden="true">کلیپبورد دوطرفه</span>
+      </div>
+    </section>
+
+    <section class="stats wrap" aria-label="خلاصه‌ی ویژگی‌ها">
+      <div class="stat reveal"><b>10.7<span>MB</span></b><span>حجم سبک، بدون نصب سنگین</span></div>
+      <div class="stat reveal"><b>0</b><span>نصب لازم روی گوشی</span></div>
+      <div class="stat reveal"><span>همگام‌سازی کلیپبورد</span></div>
+      <div class="stat reveal"><span>روی شبکه‌ی محلی خودت</span></div>
+    </section>
+
+    <section class="section wrap" id="features" aria-labelledby="featuresTitle">
+      <header class="section-head reveal">
+        <span class="eyebrow" dir="ltr"><i></i> FEATURES</span>
+        <h2 id="featuresTitle">هرچی برای تایپ راحت لازم داری، یکجا</h2>
+        <p>ساده، سریع، بدون شلوغی : Phone Bridge فقط کار خودشو انجام میده.</p>
+      </header>
+
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>
+          </span>
+          <h3>تایپ مستقیم از گوشی</h3>
+          <p>هر چیزی که در صفحه‌ی گوشی مینویسی، همون لحظه در پنجره‌ی فعال ویندوز تایپ میشه.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11m0 0-3-3m3 3-3 3M20 17H9m0 0 3-3m-3 3 3 3"/></svg>
+          </span>
+          <h3>فارسی و انگلیسی هوشمند</h3>
+          <p>تشخیص خودکار جهت متن، جابه‌جایی امن با فلش‌ ها و ویرایش حداقلی؛ متن قبلی هم به‌هم نمیریزه.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-icon">
+            <img src="./assets/img/clipboard.png" alt="" width="24" height="24">
+          </span>
+          <h3>کلیپبورد دوطرفه</h3>
+          <p>متن کامپیوتر رو روی گوشی ببین و کپی کن؛ متن گوشی رو هم مستقیم بفرست روی کلیپبورد ویندوز.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>بدون اینترنت، بدون حساب</h3>
+          <p>همه‌ چیز روی شبکه‌ی محلی خودت انجام میشه؛ نه سروری، نه ثبت‌ نامی، نه تبلیغی.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-icon">
+            <img src="./assets/img/fly.png" alt="" width="28" height="28">
+          </span>
+          <h3>کاراکتر بامزه‌ی Lutalica</h3>
+          <p>وقتی تایپ می‌کنی، ستاره‌ی پیکسلی سر میزنه، پرواز میکنه و جمله‌ی بامزه میگه؛ اگه بزنی «آخ!» میگه و غیب میشه.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/><path d="M12 8v4l2.5 1.5"/></svg>
+          </span>
+          <h3>آپدیت امن با یک کلیک</h3>
+          <p>نسخه‌ی جدید رو با توضیحات کامل نشون میده؛ با تأیید تو دانلود میشه و اگه نصب ناموفق باشه، نسخه‌ی قبلی سالم میمونه.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          </span>
+          <h3>سبک و سریع</h3>
+          <p>فقط یک فایل exe حدود ۱۱ مگابایتی؛ بدون نصب سنگین، بدون نیاز به پایتون یا مرورگر خاص.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg>
+          </span>
+          <h3>اسکن QR و اتصال مجدد</h3>
+          <p>اگه آدرس شبکه عوض شد یا دسترسی قطع شد، QR کامپیوتر رو از توی همون صفحه‌ی گوشی دوباره اسکن کن.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how" aria-labelledby="howTitle">
+      <header class="section-head reveal">
+        <span class="eyebrow" dir="ltr"><i></i> HOW IT WORKS</span>
+        <h2 id="howTitle">در سه قدم ساده وصل شو</h2>
+        <p>نه کابلی در کاره، نه حسابی. فقط کامپیوتر و گوشی روی یک شبکه‌ی مشترک.</p>
+      </header>
+
+      <div class="steps-grid">
+        <article class="step-card reveal">
+          <span class="step-num">۰۱</span>
+          <span class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4M8 9l2 2-2 2M12 13h4"/></svg>
+          </span>
+          <h3>برنامه رو روی ویندوز اجرا کن</h3>
+          <p><code>PhoneBridge.exe</code> رو دانلود و اجرا کن. صفحه‌ی مدیریت باز می‌شه و یه QR اختصاصی نشون می‌ده.</p>
+        </article>
+
+        <article class="step-card reveal">
+          <span class="step-num">۰۲</span>
+          <span class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20"/><path d="M11 18h2M4 8V6M20 8V6M4 18v-2M20 18v-2M2 12h2M20 12h2"/></svg>
+          </span>
+          <h3>QR رو با دوربین گوشی اسکن کن</h3>
+          <p>گوشی و کامپیوتر رو روی یک وای‌ فای یا هات‌اسپات مشترک بذار. صفحه‌ی Phone Bridge توی مرورگر گوشی باز میشه؛ میتونی اضافه‌اش کنی به صفحه‌ی اصلی.</p>
+        </article>
+
+        <article class="step-card reveal">
+          <span class="step-num">۰۳</span>
+          <span class="step-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+          </span>
+          <h3>از گوشی تایپ کن</h3>
+          <p>اول روی پنجره‌ی مقصد در ویندوز کلیک کن تا فوکوس داشته باشه، بعد از گوشی بنویس. هر چیزی همون لحظه تایپ میشه.</p>
+        </article>
+      </div>
+
+      <div class="how-note reveal">
+        <span class="note-mark">!</span>
+        <p>اگه دوربین گوشی QR رو تشخیص نداد، آدرس کوتاه کنار QR در صفحه‌ی مدیریت رو دستی در مرورگر گوشی باز کن؛ یا از دکمه‌ی QR بالای صفحه‌ی گوشی برای اسکن مجدد استفاده کن.</p>
+      </div>
+    </section>
+
+    <section class="download-section wrap" id="download" aria-labelledby="downloadTitle">
+      <div class="download-card reveal">
+        <div class="download-glow" aria-hidden="true"></div>
+        <img class="download-mark" src="./assets/img/logo-mark.svg" alt="" width="64" height="64">
+        <span class="eyebrow" dir="ltr"><i></i> GET PHONE BRIDGE</span>
+        <h2 id="downloadTitle">آماده‌ی وصل شدن هستی؟</h2>
+        <p>دانلودش کن، اجراش کن و گوشیت رو به کیبورد کامپیوترت تبدیل کن.</p>
+        <a class="btn btn-primary btn-xl" href="./downloads/PhoneBridge.exe" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          <span>دانلود PhoneBridge.exe</span>
+        </a>
+        <div class="download-meta">
+          <span>نسخه <bdi dir="ltr">1.3.0</bdi></span>
+          <span>Windows 10 / 11 (64-bit)</span>
+          <span>حدود ۱۰.۷ مگابایت</span>
+        </div>
+        <p class="download-hint">فایل، امضای تجاری نداره؛ اگه SmartScreen پیام داد، روی <bdi dir="ltr">More info → Run anyway</bdi> بزن.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="faq" aria-labelledby="faqTitle">
+      <header class="section-head reveal">
+        <span class="eyebrow" dir="ltr"><i></i> FAQ</span>
+        <h2 id="faqTitle">سوال‌ هایی که ممکنه داشته باشی</h2>
+      </header>
+
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>اینترنت لازم داره؟</summary>
+          <p>نه! گوشی و کامپیوتر فقط باید روی یک شبکه‌ی مشترک باشن (وای‌فای خونه یا هات‌اسپات گوشی). تایپ و کلیپبورد مستقیم و محلی بین گوشی و کامپیوتر رد و بدل می‌شن.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>روی گوشی باید اپ نصب کنم؟</summary>
+          <p>نه. Phone Bridge توی مرورگر گوشی باز میشه. بعد از اتصال، یه نوار «افزودن به صفحه‌ی اصلی» میبینی؛ با اون میتونی مثل یک اپ آیکونش رو روی صفحه‌ی اصلی گوشیت داشته باشی.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>با کدوم ویندوز و گوشی کار میکنه؟</summary>
+          <p>روی ویندوز ۱۰ و ۱۱ (۶۴ بیتی) و مرورگرهای مدرن گوشی (اندروید و iOS) کار میکنه. روی Honor X8 تست شده.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>داده‌های من جایی فرستاده می‌شه؟</summary>
+          <p>نه. تایپ و کلیپ‌بورد فقط روی شبکه‌ی محلی خودت رد و بدل می‌شن و هیچ حسابی هم لازم نیست. تنها ارتباط اینترنتی برنامه، بررسی نسخه‌ی جدید از سایت رسمی Phone Bridge است.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>چرا ویندوز موقع اجرا هشدار می‌ده؟</summary>
+          <p>چون فایل exe امضای دیجیتال تجاری نداره، ممکنه SmartScreen پیام بده. روی <bdi dir="ltr">More info</bdi> و بعد <bdi dir="ltr">Run anyway</bdi> بزن.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>آپدیت چطور انجام میشه؟</summary>
+          <p>برنامه خودش نسخه‌ی جدید رو بررسی میکنه و توی صفحه‌ی مدیریت، توضیحات تغییرات و دکمه‌ی دانلود و نصب رو نشون میده. با تأیید تو دانلود میشه و اگه نصب ناموفق باشه، نسخه‌ی قبلی سالم میمونه.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>توی بعضی برنامه‌ها تایپ نمیشه؛ چیکار کنم؟</summary>
+          <p>اول روی پنجره‌ی مقصد در کامپیوتر کلیک کن تا فوکوس داشته باشه. اگه اون پنجره با دسترسی Administrator باز شده، Phone Bridge رو هم با <bdi dir="ltr">Run as administrator</bdi> اجرا کن.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/img/logo-mark.svg" alt="" width="36" height="36">
+        <div>
+          <strong>Lutalica Phone Bridge</strong>
+          <span>کیبورد بی‌سیم گوشی برای ویندوز</span>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="لینک‌های پایین صفحه">
+        <a href="#features">امکانات</a>
+        <a href="#how">نحوه‌ی استفاده</a>
+        <a href="#faq">سوال‌های رایج</a>
+        <a href="#download">دانلود</a>
+        <a href="https://lutalica.ir" target="_blank" rel="noopener">Lutalica.ir</a>
+      </nav>
+      <p class="copyright">© 2026 Lutalica — ساخته‌شده با عشق و کمی کافئین.</p>
+    </div>
+  </footer>
+
+  <script src="./assets/stars.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
