@@ -402,9 +402,22 @@ p { margin: 0; }
 /* ---------- Hero stage / mockups ---------- */
 .hero-stage {
   position: relative;
-  height: 540px;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 1 / 1;
+  justify-self: center;
   min-width: 0;
   direction: ltr;
+  overflow: hidden;
+}
+.stage-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 540px;
+  height: 540px;
+  transform-origin: top left;
+  transform: scale(var(--stage-scale, 1));
 }
 .stage-glow {
   position: absolute;
@@ -417,7 +430,7 @@ p { margin: 0; }
   position: absolute;
   left: 0;
   top: 64px;
-  width: min(320px, 100%);
+  width: 320px;
   background: rgba(13, 10, 24, .94);
   border: 2px solid var(--purple-dim);
   box-shadow: 8px 8px 0 rgba(28, 16, 51, .85), 0 24px 70px rgba(0, 0, 0, .45);
@@ -514,7 +527,7 @@ p { margin: 0; }
 
 .phone-mock {
   position: absolute;
-  right: 4px;
+  right: 10px;
   top: 0;
   width: 222px;
   height: 470px;
@@ -611,7 +624,7 @@ p { margin: 0; }
   flex: 1 1 auto;
   min-height: 70px;
   color: var(--text-1);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.95;
   padding-top: 2px;
 }
@@ -675,17 +688,17 @@ p { margin: 0; }
 .float-chip {
   position: absolute;
   z-index: 5;
-  padding: 7px 11px;
+  padding: 7px 12px;
   border: 1px solid var(--line-strong);
   background: rgba(15, 11, 28, .92);
   box-shadow: 4px 4px 0 rgba(28, 16, 51, .85);
   color: var(--text-1);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 }
-.chip-offline { left: 2px; top: 24px; color: var(--purple-bright); }
-.chip-sync { right: 2px; bottom: 28px; }
+.chip-offline { left: 8px; top: 24px; color: var(--purple-bright); }
+.chip-sync { right: 8px; bottom: 32px; }
 .float-chip::before {
   content: '';
   display: inline-block;
@@ -723,14 +736,14 @@ p { margin: 0; }
 .mascot-bubble {
   position: absolute;
   bottom: calc(100% + 12px);
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
+  left: 0;
+  transform: translateY(4px);
   padding: 6px 11px;
   border: 1px solid var(--purple-bright);
   background: var(--panel-1);
   box-shadow: 3px 3px 0 var(--pixel-shadow);
   color: var(--text-1);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   opacity: 0;
@@ -740,7 +753,7 @@ p { margin: 0; }
 .mascot:hover .mascot-bubble,
 .mascot.show-bubble .mascot-bubble {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
 }
 .mascot.show-bubble { animation: mascotShake .35s steps(2, end) 1; }
 @keyframes floaty {
@@ -1091,41 +1104,24 @@ p { margin: 0; }
 .reveal.visible { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
-  .main-nav { gap: 20px; }
-  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero { gap: 26px; }
-  .hero-stage { height: 500px; }
-  .phone-mock { width: 190px; height: 410px; right: 0; }
-  .window-mock { width: 250px; top: 54px; }
-  .win-body { padding: 10px; gap: 9px; }
-  .mini-qr { width: 102px; height: 102px; }
-  .win-info strong { font-size: 12.5px; }
-  .win-info p { font-size: 10px; }
-  .mascot { left: 0; bottom: 52px; }
-  .mascot img { width: 54px; height: 54px; }
-}
-
-@media (max-width: 1040px) {
+@media (max-width: 1220px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    padding-top: 42px;
+    padding-top: 44px;
+    padding-bottom: 26px;
     min-height: 0;
-    gap: 24px;
+    gap: 28px;
   }
   .hero-copy { text-align: center; }
   .hero-copy .lead { margin-inline: auto; }
   .hero-actions { justify-content: center; }
   .hero-meta { justify-content: center; }
-  .hero-stage { max-width: 540px; width: 100%; margin: 0 auto; height: 540px; }
-  .phone-mock { width: 222px; height: 470px; right: 2px; }
-  .window-mock { width: min(320px, 100%); top: 64px; left: 0; }
-  .win-body { padding: 14px; gap: 12px; }
-  .mini-qr { width: 132px; height: 132px; }
-  .win-info strong { font-size: 14px; }
-  .win-info p { font-size: 11px; }
-  .mascot { left: 16px; bottom: 86px; }
-  .mascot img { width: 64px; height: 64px; }
+  .hero-stage { margin-inline: auto; }
+}
+
+@media (max-width: 1080px) {
+  .main-nav { gap: 20px; }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
@@ -1164,56 +1160,50 @@ p { margin: 0; }
   .header-actions .btn-small span { display: none; }
   .header-actions .btn-small { padding: 10px 12px; }
   .brand-word { width: 112px; }
-  .hero-copy h1 { font-size: clamp(30px, 9vw, 42px); margin-top: 14px; }
+  .hero-copy h1 { font-size: clamp(28px, 9vw, 42px); margin-top: 14px; }
   .hero-copy .lead { font-size: 14.5px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; white-space: normal; }
   .hero-meta { gap: 6px 12px; font-size: 11.5px; }
   .hero-meta li { gap: 12px; }
-  .hero-stage { height: 400px; }
-  .window-mock { width: 205px; top: 46px; left: 0; }
-  .win-body { padding: 9px; gap: 8px; }
-  .mini-qr { width: 84px; height: 84px; }
-  .win-info strong { font-size: 10.5px; }
-  .win-info p { display: none; }
-  .win-rows span { font-size: 8px; }
-  .online-pill { font-size: 9px; padding: 2px 6px; }
-  .phone-mock { width: 148px; height: 318px; padding: 6px; border-radius: 22px; right: 0; }
-  .phone-screen { border-radius: 16px; padding: 25px 7px 7px; gap: 6px; }
-  .phone-notch { width: 40px; height: 8px; top: 9px; }
-  .phone-brand { font-size: 8px; letter-spacing: 1.2px; }
-  .composer-mock { padding: 7px; gap: 5px; }
-  .typed-line { font-size: 10px; min-height: 40px; line-height: 1.85; }
-  .composer-chips span { font-size: 6.5px; padding: 1px 4px; }
-  .phone-clip { padding: 6px; }
-  .phone-clip-title { font-size: 8px; }
-  .phone-clip p { font-size: 7.5px; }
-  .phone-foot { font-size: 7px; gap: 3px 4px; }
-  .mini-key { font-size: 7px; padding: 0 4px; }
-  .float-chip { font-size: 9.5px; padding: 5px 8px; }
-  .chip-offline { left: 0; top: 12px; }
-  .chip-sync { right: 0; bottom: 12px; }
-  .mascot { left: 8px; bottom: 30px; }
-  .mascot img { width: 46px; height: 46px; }
-  .mascot-bubble { font-size: 10px; }
+
+  /* The hero stage is one uniformly-scaled canvas; bump overlay text so it
+     stays readable after scaling down on narrow phones. */
+  .float-chip { font-size: 15px; padding: 8px 13px; }
+  .mascot-bubble { font-size: 16px; padding: 7px 12px; }
 
   .stats { gap: 8px; }
-  .stat { padding: 11px 12px; gap: 9px; }
-  .stat b { font-size: 19px; }
-  .stat > span:last-child { font-size: 10.5px; }
+  .stat { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 13px; }
+  .stat b { font-size: 21px; }
+  .stat > span:last-child { font-size: 11px; }
+
   .feature-grid { grid-template-columns: minmax(0, 1fr); }
   .feature-card { padding: 19px 17px; }
+  .section { padding-top: 60px; }
   .section-head { margin-bottom: 30px; }
   .section-head p { font-size: 13.5px; }
+  .download-section { padding-top: 66px; }
   .download-card { padding: 38px 18px 32px; }
   .download-card .btn-xl { width: 100%; padding: 15px 16px; font-size: 14.5px; white-space: normal; }
   .download-meta { font-size: 11px; gap: 4px 10px; }
   .download-meta span { gap: 10px; }
-  .faq-item summary { padding: 14px 14px 14px 44px; padding-inline-start: 44px; font-size: 13.5px; }
+  .faq-item summary { padding: 14px; padding-inline-start: 44px; font-size: 13.5px; }
   .faq-item summary::before { inset-inline-start: 12px; }
-  .faq-item p { padding: 0 14px 15px 14px; padding-inline-start: 44px; font-size: 12.5px; }
+  .faq-item p { padding: 0 14px 15px; padding-inline-start: 44px; font-size: 12.5px; }
   .footer-inner { flex-direction: column; align-items: center; text-align: center; }
   .footer-links { justify-content: center; }
+}
+
+@media (max-width: 360px) {
+  .header-inner { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-word { width: 96px; }
+  .header-actions { gap: 6px; }
+  .header-actions .btn-small { padding: 9px 10px; }
+  .nav-toggle { width: 38px; height: 38px; }
+  .hero-meta { gap: 5px 10px; font-size: 11px; }
+  .hero-meta li { gap: 10px; }
+  .stat b { font-size: 19px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

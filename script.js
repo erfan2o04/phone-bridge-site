@@ -176,6 +176,24 @@
     });
   }
 
+  /* ---------- Responsive hero stage scaling ---------- */
+  var heroStage = document.querySelector('.hero-stage');
+  if (heroStage) {
+    var STAGE_SIZE = 540;
+    var fitHeroStage = function () {
+      var width = heroStage.clientWidth;
+      if (!width) return;
+      var scale = Math.min(1, width / STAGE_SIZE);
+      heroStage.style.setProperty('--stage-scale', scale.toFixed(4));
+    };
+    fitHeroStage();
+    window.addEventListener('resize', fitHeroStage, { passive: true });
+    window.addEventListener('orientationchange', fitHeroStage);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(fitHeroStage).observe(heroStage);
+    }
+  }
+
   /* ---------- Reveal on scroll ---------- */
   var revealNodes = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (reduceMotion || !('IntersectionObserver' in window)) {
@@ -194,6 +212,11 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
     revealNodes.forEach(function (node) { observer.observe(node); });
+    // Safety net: never leave content hidden if IntersectionObserver is
+    // throttled (embedded webviews / older mobile browsers).
+    window.setTimeout(function () {
+      revealNodes.forEach(function (node) { node.classList.add('visible'); });
+    }, 2500);
   }
 
   /* ---------- Header state on scroll ---------- */
